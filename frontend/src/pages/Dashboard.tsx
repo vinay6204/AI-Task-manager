@@ -6,10 +6,18 @@ import {
   Sparkles,
   Plus,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import StatsCard from "../components/StatsCard";
+import { useTasks } from "../context/TaskContext";
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+  const { tasks } = useTasks();
+
+  const countByStatus = (status: string) =>
+    tasks.filter((task) => task.status === status).length;
+
   return (
     <div className="space-y-6">
 
@@ -22,7 +30,10 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <button className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-3 hover:bg-violet-700">
+        <button
+          onClick={() => navigate("/tasks")}
+          className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-3 hover:bg-violet-700"
+        >
           <Plus size={20} />
           New Task
         </button>
@@ -32,28 +43,28 @@ export default function Dashboard() {
 
         <StatsCard
           title="Total Tasks"
-          value={24}
+          value={tasks.length}
           icon={ListTodo}
           color="text-violet-400"
         />
 
         <StatsCard
           title="Completed"
-          value={12}
+          value={countByStatus("Completed")}
           icon={CircleCheck}
           color="text-green-400"
         />
 
         <StatsCard
           title="In Progress"
-          value={8}
+          value={countByStatus("In Progress")}
           icon={Clock}
           color="text-blue-400"
         />
 
         <StatsCard
           title="Pending"
-          value={4}
+          value={countByStatus("Pending")}
           icon={CalendarClock}
           color="text-yellow-400"
         />

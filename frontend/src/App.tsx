@@ -6,6 +6,7 @@ import {
 
 import MainLayout from "./layouts/Mainlayout";
 import Dashboard from "./pages/Dashboard";
+import Tasks from "./pages/Tasks";
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
         <Route element={<MainLayout />}>
           <Route index element={<Dashboard />} />
 
-          <Route path="tasks" element={<h1>My Tasks</h1>} />
+          <Route path="tasks" element={<Tasks />} />
           <Route path="kanban" element={<h1>Kanban</h1>} />
           <Route path="calendar" element={<h1>Calendar</h1>} />
           <Route path="ai-assistant" element={<h1>AI Assistant</h1>} />
